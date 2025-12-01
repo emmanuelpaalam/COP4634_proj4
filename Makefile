@@ -1,6 +1,6 @@
 CXX = g++
 # -O0 ensures no optimization interferes with our "misuse" of memory
-CXXFLAGS = -Wall -O0 
+CXXFLAGS = -Wall -O0 -Wno-unused-but-set-variable
 
 all: matrix
 

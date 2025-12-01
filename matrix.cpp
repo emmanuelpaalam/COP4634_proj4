@@ -1,13 +1,30 @@
+/**
+ * @file matrix.cpp
+ * @brief Measure performance of row-major vs column-major access patterns in a large matrix.
+ * @author Bryce Gaudreau, Emmanuel Paalam
+ */
+
 #include <iostream>
 #include <iomanip>
 #include <ctime>
 #include <vector>
 
+/**
+ * @brief Size definitions for the matrix.
+ */
 const int NUM_COLS = 4096;
+/**
+ * @brief Size definitions for the matrix.
+ */
 const int NUM_ROWS = 20480;
-
+/**
+ * @brief The large matrix to be accessed.
+ */
 char matrix[NUM_ROWS][NUM_COLS];
 
+/**
+ * @brief Read the matrix in row-major order.
+ */
 void read_rowmajor() {
     volatile char sink;
     for (int i = 0; i < NUM_ROWS; ++i) {
@@ -17,6 +34,9 @@ void read_rowmajor() {
     }
 }
 
+/**
+ * @brief Read the matrix in column-major order.
+ */
 void read_colmajor() {
     volatile char sink;
     for (int j = 0; j < NUM_COLS; ++j) {
@@ -26,6 +46,9 @@ void read_colmajor() {
     }
 }
 
+/**
+ * @brief Write to the matrix in row-major order.
+ */
 void write_rowmajor() {
     for (int i = 0; i < NUM_ROWS; ++i) {
         for (int j = 0; j < NUM_COLS; ++j) {
@@ -34,6 +57,9 @@ void write_rowmajor() {
     }
 }
 
+/**
+ * @brief Write to the matrix in column-major order.
+ */
 void write_colmajor() {
     for (int j = 0; j < NUM_COLS; ++j) {
         for (int i = 0; i < NUM_ROWS; ++i) {
@@ -42,12 +68,21 @@ void write_colmajor() {
     }
 }
 
+/**
+ * @brief Get the current time in seconds, calling clock_gettime for nanosecond precision before converting to seconds.
+ * @return Current time in seconds as a double.
+ */
 double get_time() {
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return ts.tv_sec + ts.tv_nsec / 1e9;
 }
 
+/**
+ * @brief Main function to measure and report the performance of different matrix access patterns.
+ * @return Exit status.
+ * @note Outputs results to both standard output and standard error for detailed timing analysis.
+ */
 int main() {
     const int NUM_TRIALS = 10;
 
@@ -77,10 +112,10 @@ int main() {
         std::cerr << "," << std::fixed << std::setprecision(6) << avgtime << std::endl;
     };
 
-    measure(write_colmajor, "Write Column-Major");
     measure(write_rowmajor, "Write Row-Major");
-    measure(read_colmajor, "Read Column-Major");
     measure(read_rowmajor, "Read Row-Major");
+    measure(write_colmajor, "Write Column-Major");
+    measure(read_colmajor, "Read Column-Major");
 
     return 0;
 }
