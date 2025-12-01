@@ -1,0 +1,11 @@
+# Ignore compiled object files and the executable
+matrix
+*.o
+
+# Ignore data files
+*.csv
+
+# Ignore editor backup files
+*~
+.DS_Store
+.vscode/
